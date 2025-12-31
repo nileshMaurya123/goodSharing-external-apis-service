@@ -1,5 +1,4 @@
 import "dotenv/config";
-
 import { ApolloServer } from "@apollo/server";
 import { startStandaloneServer } from "@apollo/server/standalone";
 
@@ -11,8 +10,57 @@ const server = new ApolloServer({
   resolvers,
 });
 
-const { url } = await startStandaloneServer(server, {
-  listen: { port: 4000 },
-});
+const { url } = await startStandaloneServer(server, { listen: { port: 4000 } });
+console.log(`Server ready at ${url}`);
 
-console.log(`Node JS server running at ${url}`);
+/* 
+Query to Run
+
+query  {
+  getSeries {
+    data {
+      id
+      name
+      startDtae
+      endDate
+      odi
+      t20
+      test
+      squads
+      matches
+    }
+  }
+}
+
+
+
+query {
+  allMatches {
+    statusCode
+    statusMessage
+    data {
+      id
+      name
+      matchType
+      status
+      venue
+      date
+      dateTimeGMT
+      teams
+      series_id
+      fantasyEnabled
+      score {
+        team
+        inning
+        runs
+        wickets
+        overs
+      }
+    }
+  }
+}
+
+
+
+
+*/

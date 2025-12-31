@@ -3,6 +3,13 @@ import gql from "graphql-tag";
 const typeDefs = gql`
   type Query {
     getSeries(offset: Int): SeriesResponse
+    allMatches: MatchesResponse
+  }
+
+  type MatchesResponse {
+    statusCode: String
+    statusMessage: String
+    data: [Matches]
   }
 
   type SeriesResponse {
@@ -14,14 +21,35 @@ const typeDefs = gql`
   type Series {
     id: String
     name: String
-    startDate: String
+    startDtae: String
     endDate: String
-    odi: Int
-    t20: Int
-    test: Int
+    odi: String
+    t20: String
+    test: String
     squads: Int
     matches: Int
   }
-`;
 
+  type Score {
+    team: String
+    inning: String
+    runs: Int
+    wickets: Int
+    overs: Float
+  }
+
+  type Matches {
+    id: String
+    name: String
+    matchType: String
+    score: [Score]
+    status: String
+    venue: String
+    date: String
+    dateTimeGMT: String
+    teams: [String]
+    series_id: String
+    fantasyEnabled: Boolean
+  }
+`;
 export default typeDefs;
